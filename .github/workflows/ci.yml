@@ -8,9 +8,9 @@ jobs:
       db:
         image: postgres:15-alpine
         env:
-          POSTGRES_USER: nexus
-          POSTGRES_PASSWORD: nexus_pass
-          POSTGRES_DB: nexus_test_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: db
         ports: ["5432:5432"]
         options: >-
           --health-cmd pg_isready
@@ -34,5 +34,5 @@ jobs:
 
       - name: Run Tests
         env:
-          DATABASE_URL: postgresql+asyncpg://nexus:nexus_pass@localhost:5432/nexus_test_db
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/db
         run: uv run pytest

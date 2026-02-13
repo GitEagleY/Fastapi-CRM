@@ -1,0 +1,63 @@
+# --- Python Basics ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Virtual Environments (uv & standard) ---
+.venv/
+venv/
+ENV/
+
+# --- Environment Variables (CRITICAL) ---
+.env
+.env.local
+.env.dev
+.env.prod
+# Keep .env.example tracked! (Don't add it here)
+
+# --- Database & Persistence ---
+# If you mount a local folder for Postgres data
+postgres_data/
+*.db
+*.sqlite3
+
+# --- Testing & Coverage ---
+.target/
+.pytest_cache/
+.coverage
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# --- Docker ---
+.docker/
+# Note: Keep docker-compose files tracked!
+
+# --- IDEs & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- uv Specific ---
+# We keep uv.lock tracked, but ignore the python version file if created
+.python-version

@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings
 from typing import Literal
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "Nexus CRM"
+    PROJECT_NAME: str = "FastAPI CRM"
     ENVIRONMENT: Literal["local", "dev", "stage", "prod"] = "local"
     DATABASE_URL: str 
     SECRET_KEY: str
