@@ -1,9 +1,41 @@
 services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - fastapi_net
+
+  # One-off migrations job (runs once, then exits)
+  migrate:
+    image: myapp:v1.0.0
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env.prod
+    command: alembic upgrade head
+    networks:
+      - fastapi_net
+
   api:
-    build:
-      target: production
-    restart: always
+    image: myapp:v1.0.0
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    env_file:
+      - .env.prod
     ports:
       - "8000:8000"
-    environment:
-      - ENVIRONMENT=prod
+    networks:
+      - fastapi_net
+
+volumes:
+  postgres_data:
+
+networks:
+  fastapi_net:
