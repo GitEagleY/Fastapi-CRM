@@ -1,5 +1,50 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
-.git/
+*.pyo
+*.pyd
+.Python
+env/
+venv/
 .env
+.env.*
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Project
+.dockerignore
+Dockerfile
+docker-compose*.yml
+README.md
+docs/
+tests/
+
+# OS
+*.log
+*.pid
+.AppleDouble
+Thumbs.db
+
+# Other
+node_modules/
+dist/
+build/
+*.egg-info/
