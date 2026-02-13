@@ -4,14 +4,16 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     environment:
-      - POSTGRES_USER=nexus
-      - POSTGRES_PASSWORD=nexus_pass
-      - POSTGRES_DB=nexus_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=db
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nexus"]
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - fastapi_net
 
   api:
     build:
@@ -22,6 +24,11 @@ services:
         condition: service_healthy
     env_file:
       - .env
+    networks:
+      - fastapi_net
 
 volumes:
   postgres_data:
+
+networks:
+  fastapi_net:
